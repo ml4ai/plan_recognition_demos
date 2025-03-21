@@ -589,7 +589,17 @@ def solve_pgr(prefix_actions: list[tuple[str, dict]],
 # TESTS
 ###############################################################################
 if __name__ == "__main__":
-    # Example where we have repeated 'fly_clone' or 'load_clone' actions.
+    # TEST A
+    # Observed prefix: [load_clone(package2, truck1, loc1), move_clone(truck1, loc1, airport1)]
+    # Goals: G1 => transport-package(package1->loc2), G2 => transport-package(package2->loc2)
+    test_prefix_A = [
+        ("load_clone", {"package": "package2", "vehicle": "truck1", "l": "loc1"}),
+        ("move_clone", {"truck": "truck1", "src": "loc1", "tgt": "airport1"})
+    ]
+    test_goals_A = [("package1", "loc2"), ("package2", "loc2")]
+
+    print("=== TEST A: prefix=load->move, G1=package1->loc2, G2=package2->loc2 ===")
+    solve_pgr(test_prefix_A, test_goals_A)
 
     # TEST B
     # Observed prefix: move->load
