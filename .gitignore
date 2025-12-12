@@ -1,0 +1,23 @@
+# Bytecode cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# OS / editor artifacts
+.DS_Store
+.idea/
+.vscode/
+
+# Test and build outputs
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Generated protobuf/grpc stubs (if any)
+*.pb2.py
+*.pyi
+
